@@ -134,13 +134,17 @@ components:
     textColor: "{colors.paper}"
     rounded: "{rounded.pill}"
     height: "32px"
-  clip-figure:
+  clip-stage:
     backgroundColor: "{colors.sea-deep}"
     rounded: "{rounded.sm}"
-  clip-play-button:
-    textColor: "{colors.paper}"
+  clip-step-button:
+    textColor: "{colors.muted}"
     rounded: "{rounded.pill}"
     size: "44px"
+  clip-time-bar:
+    backgroundColor: "{colors.rule}"
+    textColor: "{colors.sea}"
+    height: "4px"
   tree-block:
     backgroundColor: "{colors.tint}"
     typography: "{typography.mono}"
@@ -160,7 +164,7 @@ Below the map, the page is a calm reading document. The sections sit on white pa
 
 The map palette comes from the user: a vibrant Adriatic sea, rocky karst greenery, sea foam, the red roofs of Šibenik, and the marina in the south. A fractal-noise grain gives the karst land its rock texture. The page has no eyebrow or kicker text above the title. The decision sketch had one, and the build removed it on purpose.
 
-The site holds two dataset pages, `reid/` and `mot/`, on one system: one `styles.css`, the same map hero, the same title card, the same reading column and the same components. Only the evidence differs: crops on the ReID page, clips on the MOT page. The site root only redirects to `reid/` and keeps the `#hash`.
+The site holds two dataset pages, `reid/` and `mot/`, on one system: one `styles.css`, the same map hero, the same title card, the same reading column and the same components. Only the evidence differs: crops on the ReID page, the clip stage on the MOT page. The site root only redirects to `reid/` and keeps the `#hash`.
 
 **Key Characteristics:**
 - A generated map of the real coast in the hero, with a white title card on the land.
@@ -287,13 +291,17 @@ The blocks that are the same on both pages are wrapped in `<!-- shared:NAME -->`
 ### Crop Gallery (ReID signature component)
 Each tile is a 4:3 crop-well frame with the crop centered and not cropped. Below the frame, the class shows in ink and the pid shows in muted caption text. Hover adds a turquoise inset outline. Selection adds a terracotta inset outline. The views panel is a slideshow: a large 4:3 view, then a 2px progress bar (rule track, sea fill) that fills over each step while the slideshow plays, then a quiet control row (the view count at the left, and muted 40px round icon buttons at the right: previous vessel, previous view, pause or play, next view, next vessel), and the recording time with the file name in mono. It plays every view of every vessel of the selected class in turn (2.5s for each view) and loops. A click on a tile goes to the first view of that vessel. The page opens on the motorboat class. Autoplay stops when the panel is off screen or the tab is hidden, and is off by default when the user prefers reduced motion.
 
-### Clip figure (MOT signature component)
-The MOT page shows its evidence as seven short looping clips, one per difficulty kind, with ground-truth boxes and IDs only. The list `.clips` uses the wide 1180px container: the first clip spans the row, the other six sit in two columns with a 28px gap (one column at 960px and less).
-- **Frame:** a 16:9 `.frame` in sea-deep with 4px corners, so the space is reserved before the poster loads and nothing shifts. The video is `object-fit: contain`.
-- **Video:** `muted loop playsinline preload="none"`, a 1920×1080 JPEG poster, and four sources: AV1 WebM 1920 and H.264 MP4 1920 with a `media` query, then AV1 WebM 960 and MP4 960. The first clip takes 1920 at `(min-width: 1000px)` (it renders at about 950 to 1124 CSS px); the paired clips render at about 450 to 550 CSS px, so they take 1920 only at `(min-width: 1000px) and (min-resolution: 1.5dppx)`. The markup keeps `controls` for visitors without JavaScript; `mot.js` removes them.
-- **Play button:** a 44px round outline button (1.5px ink border, paper fill, ink icon, tint on hover) at the right end of the caption line, outside the picture, because in some clip the boxes reach every corner of the frame. It uses the same play and pause icons as the gallery slideshow. The caption line keeps a 44px minimum height, so nothing moves when the script replaces the native controls with the button. Its label names the action and the kind ("Pause clip: Crossing"). Focus shows the terracotta ring.
-- **Behavior (`mot.js`):** a clip plays only while half of it is on screen and the tab is visible. With reduced motion, no clip starts on its own. A press on the button sets the intent of that clip; the intent survives scrolling away and back.
-- **Caption:** the kind in bold ink, the sequence name in inline code and the play button on one line, then one plain sentence in muted text.
+### Clip stage (MOT signature component)
+The "Example Clips" section shows seven short clips, one per difficulty kind, with ground-truth boxes and IDs only. They play one at a time on one stage, in the order of the kinds, like the ReID gallery's class list and views panel.
+- **Layout:** in the wide 1180px container, the stage (about 816px) and a 280px list of the seven kinds at its right, 28px gap. At 960px and less, the list becomes a row of chips above the stage that scrolls sideways; the selected chip scrolls into view without moving the page.
+- **Kinds list:** one row per kind (Public Sans 600 at 16px, the sequence name in 13px mono under it), hairline rules, tint on hover. The current kind has `aria-current="true"` and the ink fill with white text, like an active filter chip. A press shows that clip.
+- **Stage:** the seven figures share the cells of one grid (frame, control row, caption): every frame in one cell, every caption in one cell, so the caption row keeps the height of the longest caption and nothing moves when the clip changes. The current figure has `.on`; the others are transparent, hidden and `inert`. A change crossfades in 0.25s (none with reduced motion).
+- **Frame:** 16:9, sea-deep, 4px corners, `object-fit: contain`. The video is `muted playsinline preload="none"` with a 1920×1080 poster and four sources: AV1 WebM 1920 and MP4 1920 under `(min-width: 961px) and (min-resolution: 1.5dppx), (min-width: 600px) and (min-resolution: 2dppx)` (the stage × device pixel ratio passes about 1000 px), then AV1 WebM 960 and MP4 960.
+- **Control row:** a time bar, then the count ("Clip 1 of 7 · 0:03 / 0:12", muted, tabular) at the left and three 44px round icon buttons at the right: previous clip, play or pause, next clip (the gallery slideshow's icons and look; previous and next wrap and their labels name the target clip).
+- **Time bar:** a native range, 44px high, a 4px track in hairline mist filled in sea up to the position, a 16px sea thumb. It updates every frame while a clip plays. Dragging seeks; a pointer drag pauses the clip and resumes it on release if it was playing. Label "Position in clip: <kind>", value text in seconds.
+- **Caption:** the kind in bold ink and the sequence name in inline code, then one plain sentence in muted text.
+- **Behavior (`mot.js`):** only the current clip loads (metadata first); past half of a clip, the next one loads its metadata. At its end, a clip passes to the next kind (after the 7th, the 1st). A pause by the visitor stops all playback and advance. The stage plays only while half of it is on screen and the tab is visible, and resumes only if it was playing. With reduced motion, nothing starts on its own; after the visitor presses play, the clips advance at their end.
+- **Without JavaScript:** `html.js` is not set, so the seven figures show as a list with native controls and loop, and the list and the control row stay hidden.
 
 ### Tree block
 The folder tree of the MOT archives: mono 14px on the tint fill, 6px corners, 18px 22px padding, flat, scrolls sideways on a narrow screen.
