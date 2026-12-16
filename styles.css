@@ -36,9 +36,17 @@ code { font: .88em/1.5 var(--mono); background: var(--tint); padding: .1em .3em;
   background: var(--paper); border-bottom: 1px solid var(--rule);
 }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.topbar nav { display: flex; gap: 20px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.topbar nav a { font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; padding: 4px 0; }
-.topbar nav a:hover { color: var(--sea); }
+.topbar .sections { display: flex; gap: 20px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.topbar .sections a { font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; padding: 4px 0; }
+.topbar .sections a:hover { color: var(--sea); }
+/* dataset switch: a segmented pill, the current dataset in the ink fill of an active chip */
+.switch { display: flex; flex: none; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; }
+.switch a {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; transition: background-color .15s, color .15s;
+}
+.switch a:hover { background: var(--tint); color: var(--ink); }
+.switch a[aria-current="page"] { background: var(--ink); color: #fff; }
 
 /* hero: the channel */
 /* the hero keeps the aspect ratio of the map frame (viewBox 160 360 1440 860), so the card, placed in map units, stays on land */
@@ -161,6 +169,34 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .hint, .error { margin: 0; color: var(--muted); }
 .error { color: #8a2a12; }
 
+/* MOT clips: one short looping clip per difficulty kind, ground-truth boxes and IDs only */
+.sec > ul.clips { max-width: none; }
+.clips { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+.clips > li:first-child { grid-column: 1 / -1; } /* seven clips: the first spans the row, six follow in pairs */
+.clip { margin: 0; }
+.clip .frame { position: relative; aspect-ratio: 16 / 9; background: var(--sea-deep); border-radius: 4px; overflow: hidden; }
+.clip video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+/* the play button sits in the caption line, not on the picture: in some clip, boxes reach every corner */
+.clip .play {
+  all: unset; box-sizing: border-box; flex: none; margin-left: auto; display: grid; place-items: center;
+  width: 44px; height: 44px; border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer;
+  background: var(--paper); color: var(--ink); transition: background-color .15s;
+}
+.clip .play:hover { background: var(--tint); }
+.clip .play:focus-visible { outline: 2px solid var(--roof); outline-offset: 2px; }
+.clip figcaption { margin-top: 6px; }
+.clip figcaption > p:last-child { max-width: 68ch; }
+/* min-height reserves the button row, so nothing moves when mot.js swaps the native controls for the button */
+.clip .kind { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; font-weight: 700; }
+.clip .kind code { font-weight: 400; color: var(--muted); }
+.clip figcaption p:last-child { margin: 2px 0 0; color: var(--muted); }
+
+/* annotation: the folder tree of the archives */
+.tree { margin: 0; padding: 18px 22px; background: var(--tint); border-radius: 6px; overflow-x: auto; font: 14px/1.6 var(--mono); }
+.tree code { background: none; padding: 0; font: inherit; }
+.downloads { margin-top: 24px; }
+.paper { margin: 20px 0 0; color: var(--muted); }
+
 /* citation */
 .bib { position: relative; }
 .bib pre { margin: 0; padding: 56px 22px 20px; white-space: pre; background: var(--ink); color: var(--foam); border-radius: 6px; overflow-x: auto; font: 14px/1.6 var(--mono); }
@@ -192,10 +228,15 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .foot a { color: var(--foam); }
 
 @media (max-width: 960px) {
+  .clips { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .gallery { grid-template-columns: 1fr; }
   .views { position: static; }
+}
+/* the brand, the dataset switch and eight section links need about 1060px in one row: below, the links wrap under them */
+@media (max-width: 1120px) {
   .topbar { position: static; height: auto; flex-wrap: wrap; gap: 4px 16px; padding: 10px 16px; }
-  .topbar nav { margin-left: 0; flex-wrap: wrap; gap: 2px 16px; }
+  .topbar .sections { margin-left: 0; flex-wrap: wrap; gap: 2px 16px; flex-basis: 100%; }
+  .switch { margin-left: auto; }
   html { scroll-padding-top: 16px; }
 }
 /* below 1400px the south land is too small for the card: put the card below the map */

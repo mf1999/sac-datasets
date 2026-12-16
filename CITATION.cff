@@ -5,7 +5,7 @@ title: "Saint Anthony's Channel ReID: Vessel Re-Identification From a Fixed Came
 version: "1.1"
 date-released: "2026-12-08"
 doi: "10.5281/zenodo.24979736"
-url: "https://mf1999.github.io/sac-reid-page/"
+url: "https://mf1999.github.io/sac-datasets/reid/"
 license: "CC-BY-NC-4.0"
 authors:
   - family-names: "Fabijanić"

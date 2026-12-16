@@ -1,6 +1,6 @@
 ---
-name: Saint Anthony's Channel ReID
-description: Project page of a vessel re-identification dataset, opened on a map of the real channel.
+name: Saint Anthony's Channel
+description: Project pages of two vessel datasets from one fixed camera (ReID and MOT), each opened on a map of the real channel.
 colors:
   sea: "#0a4f7e"
   sea-deep: "#083a5e"
@@ -125,9 +125,30 @@ components:
     typography: "{typography.mono}"
     rounded: "{rounded.md}"
     padding: "56px 22px 20px"
+  dataset-switch:
+    rounded: "{rounded.pill}"
+    padding: "3px"
+    typography: "{typography.label}"
+  dataset-switch-current:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    height: "32px"
+  clip-figure:
+    backgroundColor: "{colors.sea-deep}"
+    rounded: "{rounded.sm}"
+  clip-play-button:
+    textColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    size: "44px"
+  tree-block:
+    backgroundColor: "{colors.tint}"
+    typography: "{typography.mono}"
+    rounded: "{rounded.md}"
+    padding: "18px 22px"
 ---
 
-# Design System: Saint Anthony's Channel ReID
+# Design System: Saint Anthony's Channel (ReID and MOT)
 
 ## Overview
 
@@ -138,6 +159,8 @@ The page opens on the real place that the camera watches. A full-bleed map of St
 Below the map, the page is a calm reading document. The sections sit on white paper with sea-blue headings, one reading column, and quiet tables. The Adriatic palette stays in the map, in the headings, and in the selection marks. The real crops in the gallery are the main evidence, so the page frames them and does not compete with them.
 
 The map palette comes from the user: a vibrant Adriatic sea, rocky karst greenery, sea foam, the red roofs of Šibenik, and the marina in the south. A fractal-noise grain gives the karst land its rock texture. The page has no eyebrow or kicker text above the title. The decision sketch had one, and the build removed it on purpose.
+
+The site holds two dataset pages, `reid/` and `mot/`, on one system: one `styles.css`, the same map hero, the same title card, the same reading column and the same components. Only the evidence differs: crops on the ReID page, clips on the MOT page. The site root only redirects to `reid/` and keeps the `#hash`.
 
 **Key Characteristics:**
 - A generated map of the real coast in the hero, with a white title card on the land.
@@ -195,7 +218,7 @@ The palette is the Adriatic coast near Šibenik: sea blues, turquoise, foam, kar
 - **Label** (600, 15px): Buttons, filter chips, and nav links. Nav links are muted and change to sea blue on hover.
 - **Caption** (400, 13px, 1.35, tabular numbers): The class and pid under each crop.
 - **Mono** (14px, 1.6): The BibTeX block, file names, and inline code at 0.88em.
-- **Map labels:** English names, except the town name Šibenik. The water name in italic Libre Caslon (26px, 0.08em tracking). The town name in Public Sans 700 capitals (20px, 0.3em tracking). Points of interest in Public Sans 600 (14px, 0.05em tracking). All map labels are white with a sea-deep halo stroke (4px). A label never renders below 12px: app.js sets the map scale as `--s`, and the CSS enlarges the label when the map scale is small.
+- **Map labels:** English names, except the town name Šibenik. The water name in italic Libre Caslon (26px, 0.08em tracking). The town name in Public Sans 700 capitals (20px, 0.3em tracking). Points of interest in Public Sans 600 (14px, 0.05em tracking). All map labels are white with a sea-deep halo stroke (4px). A label never renders below 12px: site.js sets the map scale as `--s`, and the CSS enlarges the label when the map scale is small.
 
 ### Named Rules
 **The Water Names Rule.** Libre Caslon italic is for the names of water only. Do not use it for headings, body text, or land names.
@@ -206,7 +229,7 @@ The palette is the Adriatic coast near Šibenik: sea blues, turquoise, foam, kar
 
 The page has two parts: the map hero and the reading document.
 
-- **Top bar:** sticky, 56px high, white, with a hairline rule below. The brand is at the left and the section links are at the right. At 960px and less, the bar is static and the links wrap.
+- **Top bar:** sticky, 56px high, white, with a hairline rule below. The brand "Saint Anthony's Channel" and the dataset switch are at the left, the section links at the right. At 1120px and less (the brand, the switch and eight links need about 1060px), the bar is static, the switch moves to the right of the brand, and the links wrap on a row below.
 - **Hero:** the map frame is the viewBox 160 360 1440 860 of the map, from St. Nicholas Fortress to Šibenik and the marina, with the channel in the upper half. At 1400px and more, the hero is never taller than the screen below the top bar (minimum 680px). The frame keeps its aspect ratio, sits on the hero bottom and loses a strip at the top on a short screen. The title card floats fully on the south land below the channel, 30 map units above the frame bottom (map units x 460 to 1100: left 20.833%, width 44.444%), so all its corners and its shadow show at the first view. The card has two columns: the title, the key numbers, the actions and the logos span both. At 1399px and less, the map keeps the same frame and aspect ratio, and the card moves below the map with a 40px overlap and a maximum width of 760px. At 640px and less, the map is 56% of the viewport height and shows the eastern channel (viewBox 505 0 1095 1328). The image and the labels always share one viewBox.
 - **Reading sections:** a 760px column with 28px side gutters and 72px top padding (56px on mobile). Paragraphs and lists stop at 68ch.
 - **Wide section:** the gallery uses a 1180px container. Its heading and lede stay on the edge of the reading column. The crop grid and a 400px views panel sit side by side with a 28px gap. At 960px and less, the panel moves below the grid.
@@ -248,6 +271,9 @@ Plain and direct. Each one is a clear academic action.
 - **Logo row:** the LABUST, FER, IRB and HRZZ logos in their original colors, each linked to its website. They sit at the bottom of the title card under a hairline rule, and again in a white strip above the footer.
 - **Views panel:** cool tint fill, 6px corners, 20px padding, no shadow. It is sticky under the top bar on wide screens.
 
+### Dataset switch
+A segmented pill after the brand on both pages: **ReID | MOT**, links to `../reid/` and `../mot/`. The track is a 1px hairline-mist pill with 3px padding. Each segment is a 32px pill in Public Sans 600 at 14px, muted, with the tint fill on hover. The current dataset has `aria-current="page"` and the ink fill with white text, like an active filter chip. It is a `<nav aria-label="Dataset">`, separate from the section nav.
+
 ### Navigation
 - **Top bar links:** Public Sans 600 at 15px, muted, no underline. They change to sea blue on hover. On narrow screens, the links wrap below the brand.
 - **Body links:** sea blue with a 1px underline at 0.18em offset. They change to terracotta on hover.
@@ -255,8 +281,22 @@ Plain and direct. Each one is a clear academic action.
 ### Data tables
 Tables use tabular numbers, left-aligned text, and right-aligned numbers. A 2px ink rule sits under the head row. Hairline rules separate the body rows. The total row is bold with no rule. A definition list beside the table uses the same hairline rows.
 
-### Crop Gallery (signature component)
+### Shared blocks
+The blocks that are the same on both pages are wrapped in `<!-- shared:NAME -->` … `<!-- /shared:NAME -->`: authors, acknowledgment, card-logos, license, also, contact, funding, affiliations. A dataset-specific sentence stays outside a block. `python3 tools/check_shared.py` fails when a block differs or exists on one page only.
+
+### Crop Gallery (ReID signature component)
 Each tile is a 4:3 crop-well frame with the crop centered and not cropped. Below the frame, the class shows in ink and the pid shows in muted caption text. Hover adds a turquoise inset outline. Selection adds a terracotta inset outline. The views panel is a slideshow: a large 4:3 view, then a 2px progress bar (rule track, sea fill) that fills over each step while the slideshow plays, then a quiet control row (the view count at the left, and muted 40px round icon buttons at the right: previous vessel, previous view, pause or play, next view, next vessel), and the recording time with the file name in mono. It plays every view of every vessel of the selected class in turn (2.5s for each view) and loops. A click on a tile goes to the first view of that vessel. The page opens on the motorboat class. Autoplay stops when the panel is off screen or the tab is hidden, and is off by default when the user prefers reduced motion.
+
+### Clip figure (MOT signature component)
+The MOT page shows its evidence as seven short looping clips, one per difficulty kind, with ground-truth boxes and IDs only. The list `.clips` uses the wide 1180px container: the first clip spans the row, the other six sit in two columns with a 28px gap (one column at 960px and less).
+- **Frame:** a 16:9 `.frame` in sea-deep with 4px corners, so the space is reserved before the poster loads and nothing shifts. The video is `object-fit: contain`.
+- **Video:** `muted loop playsinline preload="none"`, a 1920×1080 JPEG poster, and four sources: AV1 WebM 1920 and H.264 MP4 1920 with a `media` query, then AV1 WebM 960 and MP4 960. The first clip takes 1920 at `(min-width: 1000px)` (it renders at about 950 to 1124 CSS px); the paired clips render at about 450 to 550 CSS px, so they take 1920 only at `(min-width: 1000px) and (min-resolution: 1.5dppx)`. The markup keeps `controls` for visitors without JavaScript; `mot.js` removes them.
+- **Play button:** a 44px round outline button (1.5px ink border, paper fill, ink icon, tint on hover) at the right end of the caption line, outside the picture, because in some clip the boxes reach every corner of the frame. It uses the same play and pause icons as the gallery slideshow. The caption line keeps a 44px minimum height, so nothing moves when the script replaces the native controls with the button. Its label names the action and the kind ("Pause clip: Crossing"). Focus shows the terracotta ring.
+- **Behavior (`mot.js`):** a clip plays only while half of it is on screen and the tab is visible. With reduced motion, no clip starts on its own. A press on the button sets the intent of that clip; the intent survives scrolling away and back.
+- **Caption:** the kind in bold ink, the sequence name in inline code and the play button on one line, then one plain sentence in muted text.
+
+### Tree block
+The folder tree of the MOT archives: mono 14px on the tint fill, 6px corners, 18px 22px padding, flat, scrolls sideways on a narrow screen.
 
 ### Citation block
 A row of style chips (BibTeX, APA, IEEE, MLA, Chicago, Harvard) sits above an ink panel with 6px corners and the copy button at the top right. The chips use the filter chip style. BibTeX shows in foam mono text, the other styles in foam Public Sans at 16px with an italic title. The copy button names the selected style and copies plain text and HTML. Without JavaScript, only the BibTeX block shows. Text selection inside the panel uses turquoise.
@@ -264,7 +304,7 @@ A row of style chips (BibTeX, APA, IEEE, MLA, Chicago, Harvard) sits above an in
 ### Channel map (signature component)
 A generated SVG of the real coast from OpenStreetMap. The sea is a radial gradient from #0d6fa3 to sea and sea-deep. The coast has four stacked strokes (#1690a8, #2fc4c6, #8ff0e4, and white) that make the shallow band and the foam line. The land is karst with a noise grain, then heath, macchia, pine, and residential (#d9cdb0) layers, light roads and piers, and terracotta roofs. On load, the map settles from 1.06 scale and low saturation in 1.6s (cubic-bezier(.16, 1, .3, 1)). When the user prefers reduced motion, the map does not move. The OpenStreetMap credit is always visible.
 
-A canvas between the map image and the labels shows the life of the channel (app.js `initSea`). It uses the map coordinates and the slice mapping of the labels.
+A canvas between the map image and the labels shows the life of the channel (site.js `initSea`, shared by both pages). It uses the map coordinates and the slice mapping of the labels.
 - **Vessels:** flat top-down shapes with white hulls, ink outlines, pale decks (#e6ddc6, #dce5e8) and white sails. They never use the roof terracotta. The largest vessel (a ferry) is about 2.7 times the length of a motorboat. Most vessels go through the channel to the Šibenik port. Others go north up the bay, come in from the open sea, or stay moored at Mandalina Marina. Hand-placed routes in `assets/routes.json`, checked by `tools/check_routes.py`.
 - **Wakes:** faint foam V lines that fade in 4s.
 - **Waves:** short foam crest lines from a simplex noise field with time as one input, so the pattern never loops. The swell comes from the southwest. Waves are fewer and calmer in the inner bay and near the coast.

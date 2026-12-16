@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saint Anthony's Channel MOT v1.0: Multi-Object Tracking of Vessels From a Fixed Camera</title>
+<meta name="description" content="A vessel multi-object tracking dataset: 84 sequences, 94,727 frames and 295 ground-truth tracks, all annotated by hand, from one fixed camera over St. Anthony's Channel near Šibenik, Croatia. CC BY-NC 4.0.">
+<meta name="tdm-reservation" content="1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+<script src="../mot.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">Saint Anthony's Channel</a>
+  <nav class="switch" aria-label="Dataset">
+    <a href="../reid/">ReID</a>
+    <a href="../mot/" aria-current="page">MOT</a>
+  </nav>
+  <nav class="sections" aria-label="Sections">
+    <a href="#clips">Clips</a>
+    <a href="#overview">Overview</a>
+    <a href="#statistics">Statistics</a>
+    <a href="#annotation">Annotation</a>
+    <a href="#download">Download</a>
+    <a href="#license">License</a>
+    <a href="#citation">Citation</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="title">
+  <div class="map" aria-hidden="true">
+    <svg class="base" viewBox="160 360 1440 860" preserveAspectRatio="xMidYMid slice"><image href="../assets/channel.svg" width="1600" height="1328"/></svg>
+    <canvas class="sea" aria-hidden="true"></canvas>
+    <svg class="labels" viewBox="160 360 1440 860" data-narrow="505 0 1095 1328" preserveAspectRatio="xMidYMid slice">
+      <text x="604" y="592" class="chan" transform="rotate(-9 604 592)">St. Anthony's Channel</text>
+      <text x="1385" y="550" class="town">ŠIBENIK</text>
+      <text x="214" y="905" class="poi fort">St. Nicholas Fortress</text>
+      <text x="1255" y="905" class="poi marina">Mandalina Marina</text>
+    </svg>
+  </div>
+  <div class="card">
+    <h1 id="title">Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera</h1>
+    <!-- shared:authors -->
+    <div class="lead">
+      <p class="author">Matej Fabijanić</p>
+      <p class="aff">LABUST (Laboratory for Underwater Systems and Technologies), University of Zagreb, Faculty of Electrical Engineering and Computing (FER)</p>
+    </div>
+    <!-- /shared:authors -->
+    <div class="side">
+      <p class="meta">Version 1.0 · St. Anthony's Channel, Šibenik, Croatia</p>
+      <!-- shared:acknowledgment -->
+      <p class="meta">Made in collaboration with the Martinska Research Station, operated by researchers of the Ruđer Bošković Institute.</p>
+      <!-- /shared:acknowledgment -->
+    </div>
+    <p class="facts"><b>84</b> sequences · <b>94,727</b> frames · <b>295</b> ground-truth tracks · <b>126,073</b> boxes</p>
+    <div class="actions">
+      <a class="btn primary" href="#download">Request access on Zenodo</a>
+      <a class="btn" href="#citation">Cite</a>
+      <a class="btn" href="#license">CC BY-NC 4.0</a>
+    </div>
+    <!-- shared:card-logos -->
+    <div class="logos" role="group" aria-label="Affiliation and funding">
+      <a href="https://labust.fer.hr/"><img class="labust" src="../assets/logos/labust.png" alt="LABUST, Laboratory for Underwater Systems and Technologies" width="671" height="260"></a>
+      <a href="https://www.fer.unizg.hr/en"><img class="fer" src="../assets/logos/fer-unizg.svg" alt="University of Zagreb, Faculty of Electrical Engineering and Computing (FER)" width="1389" height="419"></a>
+      <a href="https://www.irb.hr/eng"><img class="irb" src="../assets/logos/irb.svg" alt="Ruđer Bošković Institute (IRB)" width="110" height="78"></a>
+      <a href="https://hrzz.hr/en/"><img class="hrzz" src="../assets/logos/hrzz.svg" alt="Croatian Science Foundation (HRZZ)" width="194" height="88"></a>
+    </div>
+    <!-- /shared:card-logos -->
+  </div>
+  <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+</section>
+
+<section id="clips" class="sec wide">
+  <h2>Clips</h2>
+  <p class="lede">Seven short clips from the sequences. Each clip shows one kind of difficult moment for a detector or tracker. The clips draw the ground-truth boxes and IDs only, one color per ID. A clip plays while it is on screen. The button at the right of its caption pauses or plays it.</p>
+  <ul class="clips">
+    <li>
+      <figure class="clip" id="clip-crossing">
+        <div class="frame">
+          <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/crossing.jpg" width="1920" height="1080">
+            <source src="../assets/mot/clips/crossing-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 1000px)">
+            <source src="../assets/mot/clips/crossing-1920.mp4" type="video/mp4" media="(min-width: 1000px)">
+            <source src="../assets/mot/clips/crossing-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+            <source src="../assets/mot/clips/crossing-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p class="kind"><b>Crossing</b> <code>ovl5_0004</code></p>
+          <p>Three vessels travel close together. One overtakes the other two: its box overlaps one of them for 2.9 s and the other for 1.5 s.</p>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="clip" id="clip-merged-detection">
+        <div class="frame">
+          <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/merged-detection.jpg" width="1920" height="1080">
+            <source src="../assets/mot/clips/merged-detection-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/merged-detection-1920.mp4" type="video/mp4" media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/merged-detection-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+            <source src="../assets/mot/clips/merged-detection-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p class="kind"><b>Merged detection</b> <code>ovl6_0010</code></p>
+          <p>A large yacht enters at the right border in front of a small boat that is leaving. Their boxes overlap for 1.3 s.</p>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="clip" id="clip-split-detection">
+        <div class="frame">
+          <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/split-detection.jpg" width="1920" height="1080">
+            <source src="../assets/mot/clips/split-detection-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/split-detection-1920.mp4" type="video/mp4" media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/split-detection-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+            <source src="../assets/mot/clips/split-detection-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p class="kind"><b>Split detection</b> <code>ovl1_0010</code></p>
+          <p>A tour boat enters at the left border while a yacht leaves there. The yacht has no box for 1.7 s, then it is annotated again.</p>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="clip" id="clip-image-edge">
+        <div class="frame">
+          <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/image-edge.jpg" width="1920" height="1080">
+            <source src="../assets/mot/clips/image-edge-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/image-edge-1920.mp4" type="video/mp4" media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/image-edge-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+            <source src="../assets/mot/clips/image-edge-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p class="kind"><b>Image edge</b> <code>ovl7_0001</code></p>
+          <p>Two boats leave on the right, then a sailboat enters at the right border.</p>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="clip" id="clip-long-gap">
+        <div class="frame">
+          <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/long-gap.jpg" width="1920" height="1080">
+            <source src="../assets/mot/clips/long-gap-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/long-gap-1920.mp4" type="video/mp4" media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/long-gap-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+            <source src="../assets/mot/clips/long-gap-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p class="kind"><b>Long detection gap</b> <code>ovl6_0005</code></p>
+          <p>A small boat travels beside a large sailboat. It had no box for 11.2 s, and the clip starts 1.6 s before its box returns.</p>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="clip" id="clip-short-dropout">
+        <div class="frame">
+          <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/short-dropout.jpg" width="1920" height="1080">
+            <source src="../assets/mot/clips/short-dropout-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/short-dropout-1920.mp4" type="video/mp4" media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/short-dropout-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+            <source src="../assets/mot/clips/short-dropout-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p class="kind"><b>Short detection dropout</b> <code>ovl2_0014</code></p>
+          <p>A small dinghy returns at the right border after 24.8 s without a box, while a catamaran leaves on the left.</p>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="clip" id="clip-re-appearance">
+        <div class="frame">
+          <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/re-appearance.jpg" width="1920" height="1080">
+            <source src="../assets/mot/clips/re-appearance-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/re-appearance-1920.mp4" type="video/mp4" media="(min-width: 1000px) and (min-resolution: 1.5dppx)">
+            <source src="../assets/mot/clips/re-appearance-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+            <source src="../assets/mot/clips/re-appearance-960.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p class="kind"><b>Re-appearance</b> <code>ovl2_0020</code></p>
+          <p>A vessel that had no box for 52.5 s returns at the right border and keeps its ID. A sailboat enters on the left.</p>
+        </figcaption>
+      </figure>
+    </li>
+  </ul>
+</section>
+
+<section id="overview" class="sec">
+  <h2>Overview</h2>
+  <p>The dataset contains video sequences of vessels in St. Anthony's Channel near Šibenik, Croatia, for multi-object tracking. One fixed camera recorded the footage at 1920×1080 pixels and 25 frames per second. All boxes were annotated by hand. Each box carries the ID of its ground-truth track.</p>
+  <p>The footage originates from the Martinska Research Station, part of the Ruđer Bošković Institute.</p>
+  <p>The test split of <a href="../reid/">Saint Anthony's Channel ReID</a> comes from the ground truth of these 84 sequences.</p>
+
+  <h3>Roles</h3>
+  <p>Each sequence has a role: train, val or test. <code>split.csv</code> gives the role of each sequence. Tune on train only, select on val, and report test.</p>
+
+  <h3>Privacy</h3>
+  <p>Some frames show persons on board. The persons are small and far from the camera.</p>
+</section>
+
+<section id="statistics" class="sec">
+  <h2>Statistics</h2>
+  <div class="tables">
+    <table>
+      <caption>Roles</caption>
+      <thead><tr><th scope="col">Role</th><th scope="col" class="num">Sequences</th><th scope="col" class="num">Frames</th><th scope="col" class="num">Tracks</th><th scope="col" class="num">Boxes</th></tr></thead>
+      <tbody>
+        <tr><td>train</td><td class="num">47</td><td class="num">55,503</td><td class="num">167</td><td class="num">73,309</td></tr>
+        <tr><td>val</td><td class="num">19</td><td class="num">19,762</td><td class="num">66</td><td class="num">26,801</td></tr>
+        <tr><td>test</td><td class="num">18</td><td class="num">19,462</td><td class="num">62</td><td class="num">25,963</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td class="num">84</td><td class="num">94,727</td><td class="num">295</td><td class="num">126,073</td></tr></tfoot>
+    </table>
+    <dl class="rec">
+      <div><dt>Camera</dt><dd>One fixed camera, 1920×1080, 25 fps</dd></div>
+      <div><dt>Recorded</dt><dd>2023-08-02 to 2023-09-07, on 8 days</dd></div>
+      <div><dt>Annotation</dt><dd>All boxes by hand</dd></div>
+      <div><dt>Names</dt><dd>19 sequences <code>vid*</code>, 65 <code>ovl*</code>. The name is the origin of the clip, not a role.</dd></div>
+      <div><dt>Format</dt><dd>MOTChallenge, JPEG frames, <code>gt.txt</code>, <code>seqinfo.ini</code></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="annotation" class="sec">
+  <h2>Annotation format</h2>
+  <p>Each archive holds the sequences of one role under a top-level <code>MOTdataset/</code> folder. The other files sit next to the archives on the Zenodo record.</p>
+<pre class="tree"><code>MOTdataset/
+└── &lt;seq_name&gt;/            # vid1_0001 … vid3_0012, ovl1_0001 … ovl8_0002
+    ├── img1/              # JPEG frames
+    ├── gt/gt.txt          # ground truth, MOTChallenge format
+    └── seqinfo.ini        # frame rate, length, resolution
+README.md
+LICENSE.txt
+CITATION.cff
+split.csv                  # seq_name, role
+sequences.csv              # per sequence: role, frames, tracks, boxes, recording session, source clip and frame window</code></pre>
+  <ul>
+    <li><code>gt.txt</code>: <code>frame, id, x, y, w, h, conf, class, visibility</code>, one row per box.</li>
+    <li>The frame number is the number in the name of the frame file. In the <code>vid2_*</code> and <code>vid3_*</code> sequences, this is the frame number of the source clip, so it does not start at 1. The other sequences count from <code>00001.jpg</code>.</li>
+    <li><code>sequences.csv</code> gives the recording session and the source clip of each sequence.</li>
+    <li>The frames are stored as progressive JPEG (lossless re-encoding with <code>jpegtran -progressive</code>). They decode to the same pixels as the frames used in the paper, but the file bytes differ.</li>
+  </ul>
+
+  <h3>Annotation conventions</h3>
+  <ul>
+    <li>At the left and right image border, a ground-truth track starts some frames after the vessel enters and ends some frames before it exits. A tracker box on the vessel in those frames counts as a false positive in a standard evaluation.</li>
+    <li>A vessel that is fully hidden behind another vessel has no box.</li>
+  </ul>
+</section>
+
+<section id="download" class="sec">
+  <h2>Download</h2>
+  <p>The dataset is on Zenodo with restricted access.</p>
+  <ol>
+    <li>Open the Zenodo record: <a href="https://doi.org/10.5281/zenodo.25278409">https://doi.org/10.5281/zenodo.25278409</a></li>
+    <li>Select <em>Request access</em>.</li>
+    <li>Accept the CC BY-NC 4.0 license.</li>
+  </ol>
+  <div class="tables downloads">
+    <table>
+      <caption>Archives</caption>
+      <thead><tr><th scope="col">Archive</th><th scope="col">Role</th><th scope="col" class="num">Size</th></tr></thead>
+      <tbody>
+        <tr><td><code>SaintAnthonysChannelMOT_v1.0_train.zip</code></td><td>train</td><td class="num">28.6 GB</td></tr>
+        <tr><td><code>SaintAnthonysChannelMOT_v1.0_val.zip</code></td><td>val</td><td class="num">10.4 GB</td></tr>
+        <tr><td><code>SaintAnthonysChannelMOT_v1.0_test.zip</code></td><td>test</td><td class="num">10.2 GB</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Total</th><td class="num">49.3 GB</td></tr></tfoot>
+    </table>
+  </div>
+  <p>Unzip all three archives into the same folder. The record also holds <code>README.md</code>, <code>LICENSE.txt</code>, <code>CITATION.cff</code>, <code>split.csv</code> and <code>sequences.csv</code>. DOI: <a href="https://doi.org/10.5281/zenodo.25278409">10.5281/zenodo.25278409</a>.</p>
+</section>
+
+<section id="license" class="sec">
+  <h2>License</h2>
+  <!-- shared:license -->
+  <p>Copyright (c) 2026 University of Zagreb Faculty of Electrical Engineering and Computing and Ruđer Bošković Institute.</p>
+  <p>Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0): <a href="https://creativecommons.org/licenses/by-nc/4.0/">https://creativecommons.org/licenses/by-nc/4.0/</a></p>
+  <p>You can share and adapt the dataset for non-commercial purposes, with appropriate credit.</p>
+  <p>The rightholders consider the training or fine-tuning of machine learning models for commercial products or services a commercial use under this license.</p>
+  <p>The rightholders reserve text and data mining under Article 4(3) of Directive (EU) 2019/790.</p>
+  <p>For a commercial license, contact <a href="mailto:matej.fabijanic@fer.hr">matej.fabijanic@fer.hr</a>.</p>
+  <!-- /shared:license -->
+</section>
+
+<section id="citation" class="sec">
+  <h2>Citation</h2>
+  <p>If you use this dataset, please cite it as below.</p>
+  <div class="styles" role="group" aria-label="Citation style" hidden>
+    <button type="button" class="btn" data-style="bibtex" aria-pressed="true">BibTeX</button>
+    <button type="button" class="btn" data-style="apa" aria-pressed="false">APA</button>
+    <button type="button" class="btn" data-style="ieee" aria-pressed="false">IEEE</button>
+    <button type="button" class="btn" data-style="mla" aria-pressed="false">MLA</button>
+    <button type="button" class="btn" data-style="chicago" aria-pressed="false">Chicago</button>
+    <button type="button" class="btn" data-style="harvard" aria-pressed="false">Harvard</button>
+  </div>
+  <div class="bib">
+    <button type="button" class="btn copy" data-copy="bibtex">Copy BibTeX</button>
+<p class="ref" id="apa" data-name="APA" hidden>Fabijanić, M. (2026). <i>Saint Anthony's Channel MOT: Multi-object tracking of vessels from a fixed camera</i> (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25278409</p>
+<p class="ref" id="ieee" data-name="IEEE" hidden>M. Fabijanić, “Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera,” version 1.0, Zenodo, 2026, doi: 10.5281/zenodo.25278409.</p>
+<p class="ref" id="mla" data-name="MLA" hidden>Fabijanić, Matej. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera</i>. Version 1.0, Zenodo, 2026, https://doi.org/10.5281/zenodo.25278409.</p>
+<p class="ref" id="chicago" data-name="Chicago" hidden>Fabijanić, Matej. 2026. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera</i>. Version 1.0. Zenodo. https://doi.org/10.5281/zenodo.25278409.</p>
+<p class="ref" id="harvard" data-name="Harvard" hidden>Fabijanić, M. (2026) <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera</i> (Version 1.0) [Dataset]. Zenodo. Available at: https://doi.org/10.5281/zenodo.25278409.</p>
+<pre data-name="BibTeX"><code id="bibtex">@misc{fabijanic2026sacmot,
+  author    = {Fabijani{\'c}, Matej},
+  title     = {Saint Anthony's Channel {MOT}:
+               Multi-Object Tracking of Vessels From a Fixed Camera},
+  year      = {2026},
+  version   = {1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25278409},
+  url       = {https://mf1999.github.io/sac-datasets/mot/},
+  note      = {Dataset, CC BY-NC 4.0}
+}</code></pre>
+  </div>
+  <p class="paper">Paper: M. Fabijanić, F. Ferreira, “Robust vessel tracking from a static shore camera: Reducing identity errors under occlusion and at the image border”, in preparation for Image and Vision Computing.</p>
+</section>
+
+<!-- shared:also -->
+<aside class="sec also" aria-label="Related dataset">
+  <p><b>Also see:</b> <a href="https://hearmyship.fer.hr/">HearMyShip</a>, a dataset from the same channel. It pairs videos of vessels with underwater acoustic recordings.</p>
+</aside>
+<!-- /shared:also -->
+
+<section id="contact" class="sec">
+  <h2>Contact</h2>
+  <!-- shared:contact -->
+  <p>Matej Fabijanić, LABUST (Laboratory for Underwater Systems and Technologies), University of Zagreb, Faculty of Electrical Engineering and Computing (FER): <a href="mailto:matej.fabijanic@fer.hr">matej.fabijanic@fer.hr</a> (or <a href="mailto:labust@fer.hr">labust@fer.hr</a>).</p>
+  <!-- /shared:contact -->
+</section>
+
+<section id="funding" class="sec">
+  <h2>Funding</h2>
+  <!-- shared:funding -->
+  <p>This work was supported by the Croatian Science Foundation under the project number HRZZ-DOK-2023-10-6296. The project "Young Researchers' Career Development Project – Training of Doctoral Students" is funded by the European Union – NextGenerationEU, through the National Recovery and Resilience Plan 2021–2026 (NPOO).</p>
+  <p>Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the Croatian Science Foundation.</p>
+  <!-- /shared:funding -->
+</section>
+
+</main>
+
+<!-- shared:affiliations -->
+<div class="affil" role="group" aria-label="Affiliation and funding">
+  <a href="https://labust.fer.hr/"><img class="labust" src="../assets/logos/labust.png" alt="LABUST, Laboratory for Underwater Systems and Technologies" width="671" height="260"></a>
+  <a href="https://www.fer.unizg.hr/en"><img class="fer" src="../assets/logos/fer-unizg.svg" alt="University of Zagreb, Faculty of Electrical Engineering and Computing (FER)" width="1389" height="419"></a>
+  <a href="https://www.irb.hr/eng"><img class="irb" src="../assets/logos/irb.svg" alt="Ruđer Bošković Institute (IRB)" width="110" height="78"></a>
+  <a href="https://hrzz.hr/en/"><img class="hrzz" src="../assets/logos/hrzz.svg" alt="Croatian Science Foundation (HRZZ)" width="194" height="88"></a>
+</div>
+<!-- /shared:affiliations -->
+
+<footer class="foot">
+  <p>Saint Anthony's Channel MOT v1.0 · CC BY-NC 4.0 · Footage: Martinska Research Station, Ruđer Bošković Institute · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+</footer>
+
+</body>
+</html>

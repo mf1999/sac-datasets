@@ -12,41 +12,52 @@ Static HTML, CSS and JavaScript. No framework, no build step. Deploy target: Git
 
 ## Users
 
-Re-identification and computer vision researchers. They evaluate whether the dataset fits their work, request access on Zenodo, and cite it in a paper.
+Re-identification, multi-object tracking and computer vision researchers. They evaluate whether a dataset fits their work, request access on Zenodo, and cite it in a paper.
 
 ## Product Purpose
 
-The project page of the dataset "Saint Anthony's Channel ReID v1.1". It tells a researcher what the dataset contains, shows real crops, explains the evaluation protocol, and sends the researcher to the restricted Zenodo record. Success: a researcher understands the dataset, requests access, and cites it correctly.
+The site of two datasets from the same fixed camera over St. Anthony's Channel. Each dataset has its own page, and the header switch (ReID | MOT) moves between them. The site root redirects to the ReID page.
+
+- `reid/`: "Saint Anthony's Channel ReID v1.1". It tells a researcher what the dataset contains, shows real crops, explains the evaluation protocol, and sends the researcher to the restricted Zenodo record.
+- `mot/`: "Saint Anthony's Channel MOT v1.0". It tells a researcher what the sequences contain, shows short clips of the hard cases with ground-truth boxes and IDs, documents the annotation format and conventions, and sends the researcher to the restricted Zenodo record.
+
+Success: a researcher understands a dataset, requests access, and cites it correctly.
+
+Planned URL: `https://mf1999.github.io/sac-datasets/` (the GitHub repo is renamed from `sac-reid-page`).
 
 ## Positioning
 
-Vessel re-identification from one fixed camera over a narrow channel near Šibenik, Croatia. The test split comes from hand-annotated ground truth of 59 MOT sequences. The benchmark protocol uses a time gap and a position change, because a standard Market-1501 evaluator gives scores that are too high.
+Vessel re-identification from one fixed camera over a narrow channel near Šibenik, Croatia. The ReID test split comes from the hand-annotated ground truth of the 84 MOT sequences, which are the MOT dataset. The benchmark protocol uses a time gap and a position change, because a standard Market-1501 evaluator gives scores that are too high.
 
 ## Capabilities and Constraints
 
-- Sections: overview, statistics, sample gallery, download, license, citation, contact, funding.
+- ReID sections: sample gallery, overview, statistics, download, license, citation, contact, funding.
+- MOT sections: clips, overview, statistics, annotation format, download, license, citation, contact, funding. No tracker results, scores, benchmark numbers or paper claims on the MOT page; the paper shows only as "in preparation", in the words of the release README.
+- MOT clips: seven short looping clips, one per difficulty kind (crossing, merged detection, split detection, image edge, long detection gap, short detection dropout, re-appearance), ground-truth boxes and IDs only, in `assets/mot/clips/`. No static frames on the MOT page apart from video posters.
+- Shared blocks: authors, acknowledgment, logos, license terms, related dataset, contact, funding and affiliations are the same on both pages, marked `<!-- shared:NAME -->`. `python3 tools/check_shared.py` fails when they drift.
 - Gallery: `samples.json` with `{file, class, pid}`. Filter by vessel class. A click on a crop shows the other views of the same pid.
 - Vessel classes in the gallery come from `vessel_classes/per_identity*.csv` (automatic labels). The release does not contain class labels.
 - Gallery exclusions: pid 1207 (masked person), pids 104 and 260 (readable sail numbers).
-- Open decisions: Zenodo URL, DOI and release date. Show them as visible placeholders until the user gives values.
+- Open decisions (MOT): release date (the Zenodo record is not published yet), clip files and captions. Show them as visible placeholders until the user gives values.
 
 ## Brand Commitments
 
-- Name: "Saint Anthony's Channel ReID" (Kanal sv. Ante). Version 1.1.
+- Names: "Saint Anthony's Channel ReID" v1.1 and "Saint Anthony's Channel MOT" v1.0 (Kanal sv. Ante). The header brand is "Saint Anthony's Channel".
 - Author: Matej Fabijanić, University of Zagreb, Faculty of Electrical Engineering and Computing.
 - Footage source: Martinska Research Station, Ruđer Bošković Institute.
-- License: CC BY-NC 4.0 (v1.0: CC BY 4.0). License holders: University of Zagreb Faculty of Electrical Engineering and Computing and Ruđer Bošković Institute.
+- License: CC BY-NC 4.0 for both (ReID v1.0: CC BY 4.0). License holders: University of Zagreb Faculty of Electrical Engineering and Computing and Ruđer Bošković Institute.
 - Contact: matej.fabijanic@fer.hr (or labust@fer.hr).
 
 ## Evidence on Hand
 
-- Release docs: `~/github/AnalizaDinamicnihScena/SibenikReID/release_docs/` (README.md, LICENSE.txt, CITATION.cff).
+- ReID release docs: `~/github/AnalizaDinamicnihScena/SibenikReID/release_docs/` (README.md, LICENSE.txt, CITATION.cff).
+- MOT release docs: the release upload folder (README.md, LICENSE.txt, CITATION.cff, sequences.csv, split.csv, MD5SUMS.txt). MOT DOI 10.5281/zenodo.25278409 from `~/github/AnalizaDinamicnihScena/DATA_README.md`.
 - Crops and `version.json`: `~/github/AnalizaDinamicnihScena/SibenikReID/release/SaintAnthonysChannelReID_v1.1/`.
 - No reference results or protocol code on the page yet. Do not invent scores.
 
 ## Product Principles
 
 1. Facts from the release docs only. No invented numbers or claims.
-2. Real crops are the main evidence of the dataset.
+2. Real crops (ReID) and real clips (MOT) are the main evidence of each dataset.
 3. The license limits and the access path are clear before the download.
 4. The citation is ready to copy.
