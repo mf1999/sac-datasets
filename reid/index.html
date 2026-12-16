@@ -103,7 +103,8 @@
   <p>A standard Market-1501 evaluator gives scores that are too high on this dataset, because the gallery holds near-duplicate crops of the same track. The benchmark protocol counts a match only after a time gap and a position change. Use val to select models and settings, and use test only for the final result. The README in the archive gives the full protocol.</p>
 
   <h3>Privacy</h3>
-  <p>The footage shows a public waterway, recorded from the shore by one fixed camera. Persons on board the vessels appear incidentally and at a distance, and no person is identifiable. No registration number is clearly visible, except on the large state-owned ferries and the fast passenger boats. The annotations describe vessels only: the dataset contains no annotation of persons.</p>
+  <p>The footage shows a public waterway, recorded from the shore by one fixed camera. Persons on board the vessels appear incidentally and at a distance, and no person is identifiable. The annotations describe vessels only: the dataset contains no annotation of persons.</p>
+  <p>One person without clothes is masked in the 25 crops of pid 1207: a smooth fill of the same colors, with image noise, replaces the person. Two training vessels show a readable sail number. No hull registration number is readable.</p>
   <p>The dataset is intended for research on vessel re-identification, not for the identification of persons. For a privacy concern or a removal request, contact <a href="mailto:matej.fabijanic@fer.hr">matej.fabijanic@fer.hr</a>.</p>
 </section>
 
