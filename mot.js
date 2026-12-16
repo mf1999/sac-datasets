@@ -1,8 +1,8 @@
-// MOT example clips: one stage that plays the seven clips in turn.
-// Markup: seven <figure class="clip"> with native controls (the no-JavaScript list), a .kinds list and a .ctl row.
+// MOT example clips: one stage that plays the six clips in turn.
+// Markup: six <figure class="clip"> with native controls (the no-JavaScript list), a .kinds list and a .ctl row.
 // html.js (set in <head>) switches the CSS to the stage; this script drives it.
 // - Only the current clip loads (metadata first). Past half of a clip, the next one loads its metadata.
-// - A clip ends -> the next kind plays (after the 7th, the 1st). A visitor pause stops that.
+// - A clip ends -> the next kind plays (after the last, the first). A visitor pause stops that.
 // - Playback runs only while the stage is on screen and the tab is visible; it resumes there only if it was playing.
 // - Reduced motion: nothing starts on its own and the swap has no fade. After the visitor presses play,
 //   the clips advance at their end like above, because the visitor started the playback.

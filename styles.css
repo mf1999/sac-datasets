@@ -169,8 +169,8 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .hint, .error { margin: 0; color: var(--muted); }
 .error { color: #8a2a12; }
 
-/* MOT clips. Without JavaScript: a list of seven figures with native controls. With JavaScript (html.js, mot.js):
-   one stage, the seven kinds as a list beside it (chips above it at 960px and less), a control row under the video. */
+/* MOT clips. Without JavaScript: a list of six figures with native controls. With JavaScript (html.js, mot.js):
+   one stage, the six kinds as a list beside it (chips above it at 960px and less), a control row under the video. */
 .clipview { margin-top: 28px; }
 .clip { margin: 0 0 40px; }
 .clip .frame { position: relative; aspect-ratio: 16 / 9; background: var(--sea-deep); border-radius: 4px; overflow: hidden; }
@@ -180,6 +180,7 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .clip .kind code { font-weight: 400; color: var(--muted); }
 .clip figcaption p:last-child { margin: 2px 0 0; color: var(--muted); max-width: 68ch; }
 .kinds, .ctl { display: none; }
+html:not(.js) .js-only { display: none; } /* text about the stage controls, true only with JavaScript */
 
 .js .clipview { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
 /* the figures share the cells of the stage grid: every frame in "frame", every caption in "cap", so the caption row
@@ -211,7 +212,7 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .scrub:hover::-webkit-slider-thumb { background: var(--sea-deep); }
 .scrub:focus-visible { outline: 2px solid var(--roof); outline-offset: 2px; }
 
-/* the seven kinds: the list of the stage, selected in the ink fill like an active chip */
+/* the six kinds: the list of the stage, selected in the ink fill like an active chip */
 .js .kinds { display: flex; flex-direction: column; border-top: 1px solid var(--rule); grid-column: 2; grid-row: 1; }
 .kinds button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; min-height: 44px; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--rule); transition: background-color .15s, color .15s; }
 .kinds button b { font-weight: 600; font-size: 16px; }

@@ -81,15 +81,14 @@
 
 <section id="clips" class="sec wide">
   <h2>Example Clips</h2>
-  <p class="lede">Seven short clips from the sequences. Each clip shows one kind of difficult moment for a detector or tracker. The clips draw the ground-truth boxes and IDs only, one color per ID. They play in turn while they are on screen. Pick a kind, or use the bar and the buttons below the video.</p>
-  <!-- Without JavaScript the seven figures form a list with native controls. mot.js (class "js" on <html>) turns the list
+  <p class="lede">Six short clips from the sequences. Each clip shows one kind of difficult moment for a detector or tracker. The clips draw the ground-truth boxes and IDs only, one color per ID.<span class="js-only"> They play in turn while they are on screen. Pick a kind, or use the bar and the buttons below the video.</span></p>
+  <!-- Without JavaScript the six figures form a list with native controls. mot.js (class "js" on <html>) turns the list
        into one stage: the figures share one grid cell, the control row sits between the video and the caption. -->
   <div class="clipview">
   <div class="kinds" role="group" aria-label="Kind of difficulty">
     <button type="button" data-clip="clip-crossing" aria-current="true"><b>Crossing</b> <code>ovl5_0004</code></button>
-    <button type="button" data-clip="clip-merged-detection"><b>Merged detection</b> <code>ovl6_0010</code></button>
+    <button type="button" data-clip="clip-overlapping-boxes"><b>Overlapping boxes</b> <code>ovl6_0010</code></button>
     <button type="button" data-clip="clip-split-detection"><b>Split detection</b> <code>ovl1_0010</code></button>
-    <button type="button" data-clip="clip-image-edge"><b>Image edge</b> <code>ovl7_0001</code></button>
     <button type="button" data-clip="clip-long-gap"><b>Long detection gap</b> <code>ovl6_0005</code></button>
     <button type="button" data-clip="clip-short-dropout"><b>Short detection dropout</b> <code>ovl2_0014</code></button>
     <button type="button" data-clip="clip-re-appearance"><b>Re-appearance</b> <code>ovl2_0020</code></button>
@@ -109,17 +108,17 @@
         <p>Three vessels travel close together. One overtakes the other two: its box overlaps one of them for 2.9 s and the other for 1.5 s.</p>
       </figcaption>
     </figure>
-    <figure class="clip" id="clip-merged-detection">
+    <figure class="clip" id="clip-overlapping-boxes">
       <div class="frame">
-        <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/merged-detection.jpg" width="1920" height="1080">
-          <source src="../assets/mot/clips/merged-detection-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 961px) and (min-resolution: 1.5dppx), (min-width: 600px) and (min-resolution: 2dppx)">
-          <source src="../assets/mot/clips/merged-detection-1920.mp4" type="video/mp4" media="(min-width: 961px) and (min-resolution: 1.5dppx), (min-width: 600px) and (min-resolution: 2dppx)">
-          <source src="../assets/mot/clips/merged-detection-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
-          <source src="../assets/mot/clips/merged-detection-960.mp4" type="video/mp4">
+        <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/overlapping-boxes.jpg" width="1920" height="1080">
+          <source src="../assets/mot/clips/overlapping-boxes-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 961px) and (min-resolution: 1.5dppx), (min-width: 600px) and (min-resolution: 2dppx)">
+          <source src="../assets/mot/clips/overlapping-boxes-1920.mp4" type="video/mp4" media="(min-width: 961px) and (min-resolution: 1.5dppx), (min-width: 600px) and (min-resolution: 2dppx)">
+          <source src="../assets/mot/clips/overlapping-boxes-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
+          <source src="../assets/mot/clips/overlapping-boxes-960.mp4" type="video/mp4">
         </video>
       </div>
       <figcaption>
-        <p class="kind"><b>Merged detection</b> <code>ovl6_0010</code></p>
+        <p class="kind"><b>Overlapping boxes</b> <code>ovl6_0010</code></p>
         <p>A large yacht enters at the right border in front of a small boat that is leaving. Their boxes overlap for 1.3 s.</p>
       </figcaption>
     </figure>
@@ -137,20 +136,6 @@
         <p>A tour boat enters at the left border while a yacht leaves there. The yacht has no box for 1.7 s, then it is annotated again.</p>
       </figcaption>
     </figure>
-    <figure class="clip" id="clip-image-edge">
-      <div class="frame">
-        <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/image-edge.jpg" width="1920" height="1080">
-          <source src="../assets/mot/clips/image-edge-1920.webm" type='video/webm; codecs="av01.0.08M.08"' media="(min-width: 961px) and (min-resolution: 1.5dppx), (min-width: 600px) and (min-resolution: 2dppx)">
-          <source src="../assets/mot/clips/image-edge-1920.mp4" type="video/mp4" media="(min-width: 961px) and (min-resolution: 1.5dppx), (min-width: 600px) and (min-resolution: 2dppx)">
-          <source src="../assets/mot/clips/image-edge-960.webm" type='video/webm; codecs="av01.0.08M.08"'>
-          <source src="../assets/mot/clips/image-edge-960.mp4" type="video/mp4">
-        </video>
-      </div>
-      <figcaption>
-        <p class="kind"><b>Image edge</b> <code>ovl7_0001</code></p>
-        <p>Two boats leave on the right, then a sailboat enters at the right border.</p>
-      </figcaption>
-    </figure>
     <figure class="clip" id="clip-long-gap">
       <div class="frame">
         <video muted loop playsinline controls preload="none" poster="../assets/mot/clips/long-gap.jpg" width="1920" height="1080">
@@ -162,7 +147,7 @@
       </div>
       <figcaption>
         <p class="kind"><b>Long detection gap</b> <code>ovl6_0005</code></p>
-        <p>A small boat travels beside a large sailboat. It had no box for 11.2 s, and the clip starts 1.6 s before its box returns.</p>
+        <p>A small boat at the left border is covered by a sailboat that enters there, and it has no box for 11.2 s. The clip skips most of that time.</p>
       </figcaption>
     </figure>
     <figure class="clip" id="clip-short-dropout">
@@ -176,7 +161,7 @@
       </div>
       <figcaption>
         <p class="kind"><b>Short detection dropout</b> <code>ovl2_0014</code></p>
-        <p>A small dinghy returns at the right border after 24.8 s without a box, while a catamaran leaves on the left.</p>
+        <p>A small dinghy leaves at the right border and returns there 24.8 s later with the same ID. The clip skips the time between.</p>
       </figcaption>
     </figure>
     <figure class="clip" id="clip-re-appearance">
@@ -190,13 +175,13 @@
       </div>
       <figcaption>
         <p class="kind"><b>Re-appearance</b> <code>ovl2_0020</code></p>
-        <p>A vessel that had no box for 52.5 s returns at the right border and keeps its ID. A sailboat enters on the left.</p>
+        <p>A vessel leaves at the right border and returns there 52.5 s later with the same ID. The clip skips the time between.</p>
       </figcaption>
     </figure>
     <div class="ctl">
       <input type="range" class="scrub" min="0" max="1000" step="1" value="0" aria-label="Position in clip: Crossing" aria-valuetext="0 of 0 seconds">
       <div class="row">
-        <p class="count">Clip 1 of 7 · <span class="time">0:00</span></p>
+        <p class="count">Clip 1 of 6 · <span class="time">0:00</span></p>
         <div class="btns">
           <button type="button" class="prev" aria-label="Previous clip" title="Previous clip"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
           <button type="button" class="toggle" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></svg></button>
