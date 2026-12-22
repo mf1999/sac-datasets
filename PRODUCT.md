@@ -19,7 +19,7 @@ Re-identification, multi-object tracking and computer vision researchers. They e
 The site of two datasets from the same fixed camera over St. Anthony's Channel. Each dataset has its own page, and the header switch (ReID | MOT) moves between them. The site root redirects to the ReID page.
 
 - `reid/`: "Saint Anthony's Channel ReID v1.1". It tells a researcher what the dataset contains, shows real crops, explains the evaluation protocol, and sends the researcher to the restricted Zenodo record.
-- `mot/`: "Saint Anthony's Channel MOT v1.0". It tells a researcher what the sequences contain, shows short clips of the hard cases with ground-truth boxes and IDs, documents the annotation format and conventions, and sends the researcher to the restricted Zenodo record.
+- `mot/`: "Saint Anthony's Channel MOT v2.0". It tells a researcher what the sequences contain, shows short clips of the hard cases with ground-truth boxes and IDs, documents the annotation format and conventions, and sends the researcher to the two restricted Zenodo records.
 
 Success: a researcher understands a dataset, requests access, and cites it correctly.
 
@@ -27,7 +27,7 @@ Planned URL: `https://mf1999.github.io/sac-datasets/` (the GitHub repo is rename
 
 ## Positioning
 
-Vessel re-identification from one fixed camera over a narrow channel near Šibenik, Croatia. The ReID test split comes from the hand-annotated ground truth of the 84 MOT sequences, which are the MOT dataset. The benchmark protocol uses a time gap and a position change, because a standard Market-1501 evaluator gives scores that are too high.
+Vessel re-identification from one fixed camera over a narrow channel near Šibenik, Croatia. The ReID test split comes from the hand-annotated ground truth of 84 sequences of the MOT dataset. The benchmark protocol uses a time gap and a position change, because a standard Market-1501 evaluator gives scores that are too high.
 
 ## Capabilities and Constraints
 
@@ -42,7 +42,7 @@ Vessel re-identification from one fixed camera over a narrow channel near Šiben
 
 ## Brand Commitments
 
-- Names: "Saint Anthony's Channel ReID" v1.1 and "Saint Anthony's Channel MOT" v1.0 (Kanal sv. Ante). The header brand is "Saint Anthony's Channel".
+- Names: "Saint Anthony's Channel ReID" v1.1 and "Saint Anthony's Channel MOT" v2.0 (Kanal sv. Ante). The header brand is "Saint Anthony's Channel".
 - Author: Matej Fabijanić, University of Zagreb, Faculty of Electrical Engineering and Computing.
 - Footage source: Martinska Research Station, Ruđer Bošković Institute.
 - License: CC BY-NC 4.0 for both (ReID v1.0: CC BY 4.0). License holders: University of Zagreb Faculty of Electrical Engineering and Computing and Ruđer Bošković Institute.
@@ -51,7 +51,7 @@ Vessel re-identification from one fixed camera over a narrow channel near Šiben
 ## Evidence on Hand
 
 - ReID release docs: `~/github/AnalizaDinamicnihScena/SibenikReID/release_docs/` (README.md, LICENSE.txt, CITATION.cff).
-- MOT release docs: the release upload folder (README.md, LICENSE.txt, CITATION.cff, sequences.csv, split.csv, MD5SUMS.txt). MOT DOI 10.5281/zenodo.25278409 from `~/github/AnalizaDinamicnihScena/DATA_README.md`.
+- MOT release docs: the release upload folder (README.md, LICENSE.txt, CITATION.cff, sequences.csv, split.csv, MD5SUMS.txt). MOT DOIs 10.5281/zenodo.25518926 (train and val) and 10.5281/zenodo.25518804 (test) from `~/github/AnalizaDinamicnihScena/DATA_README.md`.
 - Crops and `version.json`: `~/github/AnalizaDinamicnihScena/SibenikReID/release/SaintAnthonysChannelReID_v1.1/`.
 - No reference results or protocol code on the page yet. Do not invent scores.
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saint Anthony's Channel MOT v1.0: Multi-Object Tracking of Vessels From a Fixed Camera</title>
-<meta name="description" content="A vessel multi-object tracking dataset: 84 sequences, 94,727 frames and 295 ground-truth tracks, all annotated by hand, from one fixed camera over St. Anthony's Channel near Šibenik, Croatia. CC BY-NC 4.0.">
+<title>Saint Anthony's Channel MOT v2.0: Multi-Object Tracking of Vessels From a Fixed Camera</title>
+<meta name="description" content="A vessel multi-object tracking dataset: 89 sequences, 100,035 frames and 306 ground-truth tracks, all annotated by hand, from one fixed camera over St. Anthony's Channel near Šibenik, Croatia. CC BY-NC 4.0.">
 <meta name="tdm-reservation" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,12 +56,12 @@
     </div>
     <!-- /shared:authors -->
     <div class="side">
-      <p class="meta">Version 1.0 · St. Anthony's Channel, Šibenik, Croatia</p>
+      <p class="meta">Version 2.0 · St. Anthony's Channel, Šibenik, Croatia</p>
       <!-- shared:acknowledgment -->
       <p class="meta">Made in collaboration with the Martinska Research Station, operated by researchers of the Ruđer Bošković Institute.</p>
       <!-- /shared:acknowledgment -->
     </div>
-    <p class="facts"><b>84</b> sequences · <b>94,727</b> frames · <b>295</b> ground-truth tracks · <b>126,073</b> boxes</p>
+    <p class="facts"><b>89</b> sequences · <b>100,035</b> frames · <b>306</b> ground-truth tracks · <b>131,991</b> boxes</p>
     <div class="actions">
       <a class="btn primary" href="#download">Request access on Zenodo</a>
       <a class="btn" href="#citation">Cite</a>
@@ -197,7 +197,7 @@
   <h2>Overview</h2>
   <p>The dataset contains video sequences of vessels in St. Anthony's Channel near Šibenik, Croatia, for multi-object tracking. One fixed camera recorded the footage at 1920×1080 pixels and 25 frames per second. All boxes were annotated by hand. Each box carries the ID of its ground-truth track.</p>
   <p>The footage originates from the Martinska Research Station, part of the Ruđer Bošković Institute.</p>
-  <p>The test split of <a href="../reid/">Saint Anthony's Channel ReID</a> comes from the ground truth of these 84 sequences.</p>
+  <p>The test split of <a href="../reid/">Saint Anthony's Channel ReID</a> comes from the ground truth of the <code>vid*</code> and the <code>ovl1_*</code> to <code>ovl8_*</code> sequences of this dataset.</p>
 
   <h3>Roles</h3>
   <p>Each sequence has a role: train, val or test. <code>split.csv</code> gives the role of each sequence. Tune on train only, select on val, and report test.</p>
@@ -216,15 +216,15 @@
       <tbody>
         <tr><td>train</td><td class="num">47</td><td class="num">55,503</td><td class="num">167</td><td class="num">73,309</td></tr>
         <tr><td>val</td><td class="num">19</td><td class="num">19,762</td><td class="num">66</td><td class="num">26,801</td></tr>
-        <tr><td>test</td><td class="num">18</td><td class="num">19,462</td><td class="num">62</td><td class="num">25,963</td></tr>
+        <tr><td>test</td><td class="num">23</td><td class="num">24,770</td><td class="num">73</td><td class="num">31,881</td></tr>
       </tbody>
-      <tfoot><tr><th scope="row">Total</th><td class="num">84</td><td class="num">94,727</td><td class="num">295</td><td class="num">126,073</td></tr></tfoot>
+      <tfoot><tr><th scope="row">Total</th><td class="num">89</td><td class="num">100,035</td><td class="num">306</td><td class="num">131,991</td></tr></tfoot>
     </table>
     <dl class="rec">
       <div><dt>Camera</dt><dd>One fixed camera, 1920×1080, 25 fps</dd></div>
-      <div><dt>Recorded</dt><dd>2023-08-02 to 2023-09-07, on 8 days</dd></div>
+      <div><dt>Recorded</dt><dd>2023-08-02 to 2023-09-07, on 10 days</dd></div>
       <div><dt>Annotation</dt><dd>All boxes by hand</dd></div>
-      <div><dt>Names</dt><dd>19 sequences <code>vid*</code>, 65 <code>ovl*</code>. The name is the origin of the clip, not a role.</dd></div>
+      <div><dt>Names</dt><dd>19 sequences <code>vid*</code>, 70 <code>ovl*</code>. The name is the origin of the clip, not a role.</dd></div>
       <div><dt>Format</dt><dd>MOTChallenge, JPEG frames, <code>gt.txt</code>, <code>seqinfo.ini</code></dd></div>
     </dl>
   </div>
@@ -232,9 +232,9 @@
 
 <section id="annotation" class="sec">
   <h2>Annotation format</h2>
-  <p>Each archive holds the sequences of one role under a top-level <code>MOTdataset/</code> folder. The other files sit next to the archives on the Zenodo record.</p>
+  <p>Each archive holds the sequences of one role under a top-level <code>MOTdataset/</code> folder. The other files sit next to the archives on each Zenodo record.</p>
 <pre class="tree"><code>MOTdataset/
-└── &lt;seq_name&gt;/            # vid1_0001 … vid3_0012, ovl1_0001 … ovl8_0002
+└── &lt;seq_name&gt;/            # vid1_0001 … vid3_0012, ovl1_0001 … ovl10_0003
     ├── img1/              # JPEG frames
     ├── gt/gt.txt          # ground truth, MOTChallenge format
     └── seqinfo.ini        # frame rate, length, resolution
@@ -259,25 +259,30 @@ sequences.csv              # per sequence: role, frames, tracks, boxes, recordin
 
 <section id="download" class="sec">
   <h2>Download</h2>
-  <p>The dataset is on Zenodo with restricted access.</p>
+  <p>The dataset is on Zenodo with restricted access, as two records that belong together: one with the train and val sequences, one with the test sequences.</p>
   <ol>
-    <li>Open the Zenodo record: <a href="https://doi.org/10.5281/zenodo.25278409">https://doi.org/10.5281/zenodo.25278409</a></li>
+    <li>Open each Zenodo record:
+      <ul>
+        <li>train and val: <a href="https://doi.org/10.5281/zenodo.25518926">https://doi.org/10.5281/zenodo.25518926</a></li>
+        <li>test: <a href="https://doi.org/10.5281/zenodo.25518804">https://doi.org/10.5281/zenodo.25518804</a></li>
+      </ul>
+    </li>
     <li>Select <em>Request access</em>.</li>
     <li>Accept the CC BY-NC 4.0 license.</li>
   </ol>
   <div class="tables downloads">
     <table>
       <caption>Archives</caption>
-      <thead><tr><th scope="col">Archive</th><th scope="col">Role</th><th scope="col" class="num">Size</th></tr></thead>
+      <thead><tr><th scope="col">Archive</th><th scope="col">Record</th><th scope="col" class="num">Size</th></tr></thead>
       <tbody>
-        <tr><td><code>SaintAnthonysChannelMOT_v1.0_train.zip</code></td><td>train</td><td class="num">28.6 GB</td></tr>
-        <tr><td><code>SaintAnthonysChannelMOT_v1.0_val.zip</code></td><td>val</td><td class="num">10.4 GB</td></tr>
-        <tr><td><code>SaintAnthonysChannelMOT_v1.0_test.zip</code></td><td>test</td><td class="num">10.2 GB</td></tr>
+        <tr><td><code>SaintAnthonysChannelMOT_v2.0_train.zip</code></td><td>train and val</td><td class="num">28.6 GB</td></tr>
+        <tr><td><code>SaintAnthonysChannelMOT_v2.0_val.zip</code></td><td>train and val</td><td class="num">10.4 GB</td></tr>
+        <tr><td><code>SaintAnthonysChannelMOT_v2.0_test.zip</code></td><td>test</td><td class="num">12.9 GB</td></tr>
       </tbody>
-      <tfoot><tr><th scope="row" colspan="2">Total</th><td class="num">49.3 GB</td></tr></tfoot>
+      <tfoot><tr><th scope="row" colspan="2">Total</th><td class="num">52.0 GB</td></tr></tfoot>
     </table>
   </div>
-  <p>Unzip all three archives into the same folder. The record also holds <code>README.md</code>, <code>LICENSE.txt</code>, <code>CITATION.cff</code>, <code>split.csv</code> and <code>sequences.csv</code>. DOI: <a href="https://doi.org/10.5281/zenodo.25278409">10.5281/zenodo.25278409</a>.</p>
+  <p>Unzip all three archives into the same folder. Each record also holds <code>README.md</code>, <code>LICENSE.txt</code>, <code>CITATION.cff</code>, <code>MD5SUMS.txt</code>, <code>split.csv</code> and <code>sequences.csv</code>. The two <code>.csv</code> files cover all sequences and are the same in both records.</p>
 </section>
 
 <section id="license" class="sec">
@@ -294,7 +299,7 @@ sequences.csv              # per sequence: role, frames, tracks, boxes, recordin
 
 <section id="citation" class="sec">
   <h2>Citation</h2>
-  <p>If you use this dataset, please cite it as below.</p>
+  <p>If you use this dataset, please cite both records as below.</p>
   <div class="styles" role="group" aria-label="Citation style" hidden>
     <button type="button" class="btn" data-style="bibtex" aria-pressed="true">BibTeX</button>
     <button type="button" class="btn" data-style="apa" aria-pressed="false">APA</button>
@@ -305,19 +310,36 @@ sequences.csv              # per sequence: role, frames, tracks, boxes, recordin
   </div>
   <div class="bib">
     <button type="button" class="btn copy" data-copy="bibtex">Copy BibTeX</button>
-<p class="ref" id="apa" data-name="APA" hidden>Fabijanić, M. (2026). <i>Saint Anthony's Channel MOT: Multi-object tracking of vessels from a fixed camera</i> (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25278409</p>
-<p class="ref" id="ieee" data-name="IEEE" hidden>M. Fabijanić, “Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera,” version 1.0, Zenodo, 2026, doi: 10.5281/zenodo.25278409.</p>
-<p class="ref" id="mla" data-name="MLA" hidden>Fabijanić, Matej. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera</i>. Version 1.0, Zenodo, 2026, https://doi.org/10.5281/zenodo.25278409.</p>
-<p class="ref" id="chicago" data-name="Chicago" hidden>Fabijanić, Matej. 2026. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera</i>. Version 1.0. Zenodo. https://doi.org/10.5281/zenodo.25278409.</p>
-<p class="ref" id="harvard" data-name="Harvard" hidden>Fabijanić, M. (2026) <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera</i> (Version 1.0) [Dataset]. Zenodo. Available at: https://doi.org/10.5281/zenodo.25278409.</p>
+<p class="ref" id="apa" data-name="APA" hidden>Fabijanić, M. (2026). <i>Saint Anthony's Channel MOT: Multi-object tracking of vessels from a fixed camera (train and val)</i> (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25518926<br><br>
+Fabijanić, M. (2026). <i>Saint Anthony's Channel MOT: Multi-object tracking of vessels from a fixed camera (test)</i> (Version 2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25518804</p>
+<p class="ref" id="ieee" data-name="IEEE" hidden>M. Fabijanić, “Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (train and val),” version 2.0, Zenodo, 2026, doi: 10.5281/zenodo.25518926.<br><br>
+M. Fabijanić, “Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (test),” version 2.0, Zenodo, 2026, doi: 10.5281/zenodo.25518804.</p>
+<p class="ref" id="mla" data-name="MLA" hidden>Fabijanić, Matej. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (train and val)</i>. Version 2.0, Zenodo, 2026, https://doi.org/10.5281/zenodo.25518926.<br><br>
+Fabijanić, Matej. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (test)</i>. Version 2.0, Zenodo, 2026, https://doi.org/10.5281/zenodo.25518804.</p>
+<p class="ref" id="chicago" data-name="Chicago" hidden>Fabijanić, Matej. 2026. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (train and val)</i>. Version 2.0. Zenodo. https://doi.org/10.5281/zenodo.25518926.<br><br>
+Fabijanić, Matej. 2026. <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (test)</i>. Version 2.0. Zenodo. https://doi.org/10.5281/zenodo.25518804.</p>
+<p class="ref" id="harvard" data-name="Harvard" hidden>Fabijanić, M. (2026) <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (train and val)</i> (Version 2.0) [Dataset]. Zenodo. Available at: https://doi.org/10.5281/zenodo.25518926.<br><br>
+Fabijanić, M. (2026) <i>Saint Anthony's Channel MOT: Multi-Object Tracking of Vessels From a Fixed Camera (test)</i> (Version 2.0) [Dataset]. Zenodo. Available at: https://doi.org/10.5281/zenodo.25518804.</p>
 <pre data-name="BibTeX"><code id="bibtex">@misc{fabijanic2026sacmot,
   author    = {Fabijani{\'c}, Matej},
   title     = {Saint Anthony's Channel {MOT}:
-               Multi-Object Tracking of Vessels From a Fixed Camera},
+               Multi-Object Tracking of Vessels From a Fixed Camera (train and val)},
   year      = {2026},
-  version   = {1.0},
+  version   = {2.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25278409},
+  doi       = {10.5281/zenodo.25518926},
+  url       = {https://mf1999.github.io/sac-datasets/mot/},
+  note      = {Dataset, CC BY-NC 4.0}
+}
+
+@misc{fabijanic2026sacmottest,
+  author    = {Fabijani{\'c}, Matej},
+  title     = {Saint Anthony's Channel {MOT}:
+               Multi-Object Tracking of Vessels From a Fixed Camera (test)},
+  year      = {2026},
+  version   = {2.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25518804},
   url       = {https://mf1999.github.io/sac-datasets/mot/},
   note      = {Dataset, CC BY-NC 4.0}
 }</code></pre>
@@ -358,7 +380,7 @@ sequences.csv              # per sequence: role, frames, tracks, boxes, recordin
 <!-- /shared:affiliations -->
 
 <footer class="foot">
-  <p>Saint Anthony's Channel MOT v1.0 · CC BY-NC 4.0 · Footage: Martinska Research Station, Ruđer Bošković Institute · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+  <p>Saint Anthony's Channel MOT v2.0 · CC BY-NC 4.0 · Footage: Martinska Research Station, Ruđer Bošković Institute · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
 </footer>
 
 </body>
