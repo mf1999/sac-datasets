@@ -12,16 +12,16 @@ Static HTML, CSS and JavaScript. No framework, no build step. Deploy target: Git
 
 ## Users
 
-Re-identification, multi-object tracking and computer vision researchers. They evaluate whether a dataset fits their work, request access on Zenodo, and cite it in a paper.
+Re-identification, multi-object tracking and computer vision researchers. They evaluate whether a dataset fits their work, download it or request access on Zenodo, and cite it in a paper.
 
 ## Product Purpose
 
 The site of two datasets from the same fixed camera over St. Anthony's Channel. Each dataset has its own page, and the header switch (ReID | MOT) moves between them. The site root redirects to the ReID page.
 
 - `reid/`: "Saint Anthony's Channel ReID v1.1". It tells a researcher what the dataset contains, shows real crops, explains the evaluation protocol, and sends the researcher to the restricted Zenodo record.
-- `mot/`: "Saint Anthony's Channel MOT v2.0". It tells a researcher what the sequences contain, shows short clips of the hard cases with ground-truth boxes and IDs, documents the annotation format and conventions, and sends the researcher to the two restricted Zenodo records.
+- `mot/`: "Saint Anthony's Channel MOT v2.0". It tells a researcher what the sequences contain, shows short clips of the hard cases with ground-truth boxes and IDs, documents the annotation format and conventions, and sends the researcher to the two open Zenodo records.
 
-Success: a researcher understands a dataset, requests access, and cites it correctly.
+Success: a researcher understands a dataset, gets it, and cites it correctly.
 
 Planned URL: `https://mf1999.github.io/sac-datasets/` (the GitHub repo is renamed from `sac-reid-page`).
 

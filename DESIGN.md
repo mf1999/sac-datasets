@@ -261,7 +261,7 @@ The corners are small and calm. Inline code, the view thumbnails, and the map cr
 ### Buttons
 Plain and direct. Each one is a clear academic action.
 - **Shape:** a full pill (999px), minimum 44px high.
-- **Primary:** sea blue fill with white text. Use it for one action only: the access request.
+- **Primary:** sea blue fill with white text. Use it for one action only: the way to the dataset (download or access request).
 - **Secondary:** white fill with a 1.5px ink outline and ink text.
 - **Hover / Focus:** the primary changes to sea-deep. A secondary changes to the tint fill. Color changes take 0.15s. Focus shows a 2px terracotta ring with a 2px offset.
 - **Copy button:** a secondary button, 36px high, at the top right of the BibTeX block, with a paper outline.
