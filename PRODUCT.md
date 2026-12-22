@@ -32,7 +32,7 @@ Vessel re-identification from one fixed camera over a narrow channel near Šiben
 ## Capabilities and Constraints
 
 - ReID sections: sample gallery, overview, statistics, download, license, citation, contact, funding.
-- MOT sections: clips, overview, statistics, annotation format, download, license, citation, contact, funding. No tracker results, scores, benchmark numbers or paper claims on the MOT page; the paper shows only as "in preparation", in the words of the release README.
+- MOT sections: clips, overview, statistics, annotation format, download, license, citation, contact, funding. No tracker results, scores, benchmark numbers or paper claims on the MOT page; the paper shows only as "submitted", with the title and the wording of the README of `mf1999/sac-vessel-tracking`.
 - MOT example clips: six short clips on one stage, played in turn, one per difficulty kind (crossing, overlapping boxes, split detection, long detection gap, short detection dropout, re-appearance), ground-truth boxes and IDs only, in `assets/mot/clips/`. No static frames on the MOT page apart from video posters.
 - Shared blocks: authors, acknowledgment, logos, license terms, related dataset, contact, funding and affiliations are the same on both pages, marked `<!-- shared:NAME -->`. `python3 tools/check_shared.py` fails when they drift.
 - Gallery: `samples.json` with `{file, class, pid}`. Filter by vessel class. A click on a crop shows the other views of the same pid.
